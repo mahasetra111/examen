@@ -1,0 +1,107 @@
+openapi: 3.0.3
+info:
+  title: STD24133
+  version: "1.0.0"
+  description: "This is a specification of STD24133"
+
+servers:
+  - url: http://localhost:8000
+
+paths:
+  /phones:
+    post:
+      summary: Créer un téléphone
+      description: Ajoute un téléphone dans la liste sauvegardée en mémoire.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Phone"
+      responses:
+        "201":
+          description: 
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  phone:
+                    $ref: "#/components/schemas/Phone"
+
+    get:
+      summary: Récupérer tous les téléphones
+      description: Retourne la liste de tous les téléphones en mémoire.
+      responses:
+        "200":
+          description: Liste des téléphones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Phone"
+
+  /phones/{id}:
+    get:
+      summary: Récupérer un téléphone par ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: L'identifiant du téléphone
+      responses:
+        "200":
+          description: Téléphone trouvé
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Phone"
+        "404":
+          description: Téléphone n existe pas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+
+  /phones/{id}/characteristics:
+    put:
+      summary: Mettre à jour les caractéristiques d’un téléphone
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: L'identifiant du téléphone
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/Characteristic"
+      responses:
+        "200":
+          description: Caractéristiques mises à jour
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Phone"
+        "404":
+          description: Téléphone non trouvé
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+
